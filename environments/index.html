@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environments for Agents | LitPath Labs</title>
+    <meta name="description" content="Verifiable environments for training and evaluating AI agents: specification-driven tasks with hidden verifiers, reference solutions and mutation proofs, calibrated on owned hardware.">
+    <style>
+        :root { --bg-color:#0a0a0a; --text-primary:#ededed; --text-secondary:#a0a0a0; --accent:#4f46e5; --card-bg:#171717; --border:#262626; }
+        body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+               background:var(--bg-color); color:var(--text-primary); line-height:1.6; margin:0; }
+        header { border-bottom:1px solid var(--border); padding:4rem 2rem 3rem; text-align:center; }
+        header .crumb { font-size:0.9rem; margin:0 0 1rem; }
+        h1 { font-size:2.75rem; margin:0 0 0.5rem; letter-spacing:-0.025em; }
+        .subtitle { font-size:1.15rem; color:var(--text-secondary); margin:0 auto; max-width:680px; font-weight:300; }
+        main { max-width:900px; margin:0 auto; padding:3rem 2rem; }
+        h2 { font-size:1.5rem; margin:3rem 0 1.25rem; border-bottom:1px solid var(--border); padding-bottom:0.5rem; }
+        p, li { color:var(--text-secondary); }
+        strong { color:var(--text-primary); font-weight:600; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; }
+        .card { background:var(--card-bg); border:1px solid var(--border); border-radius:8px; padding:1.5rem; }
+        .card h3 { margin:0 0 0.5rem; font-size:1.05rem; color:var(--text-primary); }
+        .card p { margin:0; font-size:0.95rem; }
+        .figure { font-size:2rem; font-weight:700; color:var(--text-primary); letter-spacing:-0.02em; line-height:1.1; }
+        table { width:100%; border-collapse:collapse; font-size:0.92rem; margin:0.5rem 0 1rem; }
+        th, td { text-align:left; padding:0.55rem 0.6rem; border-bottom:1px solid var(--border); vertical-align:top; }
+        th { color:var(--text-primary); font-weight:600; }
+        td { color:var(--text-secondary); }
+        .table-wrap { overflow-x:auto; }
+        code { background:#1f1f1f; border:1px solid var(--border); border-radius:4px; padding:0.05rem 0.35rem; font-size:0.88em; color:#c7d2fe; }
+        .tags { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem; }
+        .tag { background:rgba(79,70,229,0.1); color:#818cf8; padding:0.25rem 0.75rem; border-radius:9999px; font-size:0.75rem; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; }
+        .button { display:inline-block; padding:0.6rem 1.2rem; border-radius:6px; font-size:0.95rem; font-weight:600; border:1px solid var(--accent); background:var(--accent); color:#fff; }
+        .button:hover { background:#6366f1; color:#fff; }
+        a { color:var(--accent); text-decoration:none; } a:hover { color:#818cf8; }
+        footer { text-align:center; padding:3rem 2rem; border-top:1px solid var(--border); color:var(--text-secondary); font-size:0.9rem; }
+        @media (max-width:600px) { header { padding:3rem 1rem 2rem; } h1 { font-size:2rem; } main { padding:2rem 1rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <p class="crumb"><a href="../">LitPath Labs</a></p>
+        <h1>Environments for Agents</h1>
+        <p class="subtitle">Tasks an AI agent can attempt, fail, and be scored on without a human in the loop &mdash; built so that a shortcut cannot pass and a correct solution always does.</p>
+    </header>
+
+    <main>
+        <h2>What each environment contains</h2>
+        <div class="grid">
+            <div class="card"><h3>A specification, not a test suite</h3><p>The agent gets a realistic codebase and a plain-language rulebook. The shipped tests pass; they just don't cover the problem.</p></div>
+            <div class="card"><h3>A hidden verifier</h3><p>Fixed cases for every rule plus randomised scenarios generated per run, so a solution fitted to the sample fails.</p></div>
+            <div class="card"><h3>A reference solution</h3><p>Proof that the task is solvable as specified: the verifier awards it full marks.</p></div>
+            <div class="card"><h3>Mutation proof</h3><p>The plausible wrong fixes an agent reaches for, each applied to the reference. The verifier must reject every one.</p></div>
+        </div>
+        <p>Packaged in the <a href="https://harborframework.com/">Harbor</a> task format (Terminal-Bench 2.0): <code>instruction.md</code>, <code>task.toml</code>, a Docker environment, <code>tests/</code> and <code>solution/</code>, with a binary reward. Each task passes Harbor&rsquo;s own lint with every rule enabled; the grader runs in a separate, fresh container that receives only the agent&rsquo;s code.</p>
+
+        <h2>The specialty: institutional records</h2>
+        <p>Most agent tasks are written by programmers about programming. Ours come from the work of keeping an official record: who said what, in what order, what a vote actually decided, and what the record does not know.</p>
+        <p>Recordings that restart mid-sentence. Speakers relabelled after a dropout. A changed vote. An amendment adopted before the roll call. A minute of the meeting that nobody heard. Each is easy to state, easy to check, and easy for an agent to get confidently wrong.</p>
+
+        <h2>Sample environment: The Missing Minute</h2>
+        <p>A water board's records program produced an uncertifiable record after the recorder dropped out and restarted: part of a motion appears twice, a remark is missing, members are misattributed, the silence is not marked, and a motion that carried is recorded as failed. The agent must repair the program against the Board's standing rules &mdash; for this meeting and for meetings it has never seen.</p>
+        <div class="table-wrap">
+        <table>
+            <tr><th>Variant</th><th>Verifier verdict</th></tr>
+            <tr><td>Program as shipped (its own tests pass)</td><td>Rejected &mdash; 37 of 48 checks fail</td></tr>
+            <tr><td>Reference solution</td><td>Accepted &mdash; 48 of 48</td></tr>
+            <tr><td>19 plausible wrong fixes (deduplicate by text, ignore clock drift, keep the first copy, gap against the last segment only, first vote counts, abstention as a no, tie carries&hellip;)</td><td>All 19 rejected</td></tr>
+            <tr><td>Harbor run in Docker, grader in its own container</td><td>Reference 1.0 &middot; untouched program 0.0</td></tr>
+        </table>
+        </div>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Specification</span><span class="tag">Records</span><span class="tag">Harbor</span></div>
+        <p><a class="button" href="the-missing-minute.zip" download>Download the sample</a> &nbsp;The Harbor task, its reference solution and hidden verifier, the 19 mutants and the proof reports (25&nbsp;KB). Run it with <code>harbor run -p the-missing-minute -a oracle</code>.</p>
+
+        <h2>Calibrated on owned hardware</h2>
+        <p>Environments are rehearsed against agents running on our own GB10 nodes, so difficulty is measured rather than guessed. <!-- DRAFT: replace with real numbers once Wright and a frontier model have attempted The Missing Minute --> Agent baselines for The Missing Minute are in progress. The same practice already shapes our local engineering agent:</p>
+        <div class="grid">
+            <div class="card"><div class="figure">2,034</div><p>tool calls across six long-running jobs, with zero invented tool names and zero malformed arguments.</p></div>
+            <div class="card"><div class="figure">350 &rarr; 63</div><p>steps on the same game-building task: unfinished without a task kit, passed in 22 minutes with one (written rules, rehearsal, staged checker).</p></div>
+        </div>
+
+        <h2>Licensing</h2>
+        <p>Environments built for training are licensed privately and never published &mdash; a public task is a contaminated one. The Missing Minute is the public sample. Labs and environment vendors interested in institutional-records environments, or in a custom set, can reach us through the <a href="../contact/">contact page</a>.</p>
+        <p style="margin-top:2rem"><a class="button" href="../contact/">Contact LitPath Labs</a></p>
+    </main>
+
+    <footer>
+        <p><a href="../">Home</a> &middot; <a href="../contact/">Contact</a></p>
+        <p>&copy; 2026 LitPath Labs. All metrics empirical.</p>
+    </footer>
+</body>
+</html>
