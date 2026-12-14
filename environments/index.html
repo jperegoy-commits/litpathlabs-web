@@ -85,7 +85,7 @@
         <p><a class="button" href="the-missing-minute.zip" download>Download the sample</a> &nbsp;The Harbor task, its reference solution and hidden verifier, the 19 mutants and the proof reports (25&nbsp;KB). Run it with <code>harbor run -p the-missing-minute -a oracle</code>.</p>
 
         <h2>Calibrated on owned hardware</h2>
-        <p>Environments are rehearsed against agents running on our own GB10 nodes, so difficulty is measured rather than guessed. <!-- DRAFT: replace with real numbers once Wright and a frontier model have attempted The Missing Minute --> Agent baselines for The Missing Minute are in progress. The same practice already shapes our local engineering agent:</p>
+        <p>Environments are rehearsed against agents running on our own GB10 nodes, so difficulty is measured rather than guessed. Baseline for The Missing Minute: Harbor's reference agent, Terminus-2, driving a ~177B-parameter model on our own hardware, solved it in 5 of 5 attempts (two of them only at the one-hour limit). We rate it medium; harder environments are in development. The same practice already shapes our local engineering agent:</p>
         <div class="grid">
             <div class="card"><div class="figure">2,034</div><p>tool calls across six long-running jobs, with zero invented tool names and zero malformed arguments.</p></div>
             <div class="card"><div class="figure">350 &rarr; 63</div><p>steps on the same game-building task: unfinished without a task kit, passed in 22 minutes with one (written rules, rehearsal, staged checker).</p></div>
